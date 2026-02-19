@@ -1,0 +1,212 @@
+{% extends "store/base.html" %}
+{% block content %}
+
+<style>
+  .layout {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  /* Sidebar */
+  .filters {
+    width: 260px;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.12);
+    height: fit-content;
+  }
+
+  .filters h4 {
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  /* Product Grid */
+  .product-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.12);
+    transition: 0.3s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-10px);
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+  }
+
+  .product-info {
+    padding: 18px;
+    text-align: center;
+  }
+
+  .view-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: black;
+    color: white;
+    text-decoration: none;
+  }
+
+  .view-btn:hover {
+    background: crimson;
+  }
+</style>
+<!-- ✅ Filter Sidebar Form -->
+<form method="GET" class="row g-3 mb-4 p-3 shadow-sm rounded bg-white">
+
+  <!-- Search -->
+  <div class="col-md-4">
+    <input type="text" name="q"
+           value="{{ request.GET.q }}"
+           class="form-control"
+           placeholder="Search products... 🔍">
+  </div>
+
+  <!-- Min Price -->
+  <div class="col-md-2">
+    <input type="number" name="min"
+           value="{{ request.GET.min }}"
+           class="form-control"
+           placeholder="Min ₹">
+  </div>
+
+  <!-- Max Price -->
+  <div class="col-md-2">
+    <input type="number" name="max"
+           value="{{ request.GET.max }}"
+           class="form-control"
+           placeholder="Max ₹">
+  </div>
+
+  <!-- Sort -->
+  <div class="col-md-2">
+    <select name="sort" class="form-select">
+      <option value="">Sort</option>
+      <option value="low"
+        {% if request.GET.sort == "low" %}selected{% endif %}>
+        Low → High
+      </option>
+      <option value="high"
+        {% if request.GET.sort == "high" %}selected{% endif %}>
+        High → Low
+      </option>
+    </select>
+  </div>
+
+  <!-- Button -->
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-dark w-100">
+      Apply ✅
+    </button>
+  </div>
+
+</form>
+
+<h1 class="text-center fw-bold mt-4">
+  {{ category }} → {{ subcat }}
+</h1>
+
+<p class="text-center text-muted mb-4">
+  Premium collections picked just for you ✨
+</p>
+
+<div class="layout">
+
+  <!-- ✅ Sidebar Filters -->
+  <div class="filters">
+    <h4>Filters 🎛️</h4>
+
+    <form method="GET">
+
+      <!-- Search -->
+      <label class="fw-bold">Search</label>
+      <input type="text" name="q"
+             value="{{ request.GET.q }}"
+             class="form-control mb-3"
+             placeholder="Search...">
+
+      <!-- Price -->
+      <label class="fw-bold">Price Range</label>
+      <input type="number" name="min"
+             value="{{ request.GET.min }}"
+             class="form-control mb-2"
+             placeholder="Min ₹">
+
+      <input type="number" name="max"
+             value="{{ request.GET.max }}"
+             class="form-control mb-3"
+             placeholder="Max ₹">
+
+      <!-- Color -->
+      <label class="fw-bold">Colour</label>
+      <select name="color" class="form-select mb-3">
+        <option value="">All Colours</option>
+        <option value="Red">Red</option>
+        <option value="Black">Black</option>
+        <option value="Blue">Blue</option>
+        <option value="White">White</option>
+        <option value="White">Grey</option>
+        <option value="White">Green</option>
+        <option value="White">violet</option>
+        <option value="White">orange</option>
+        <option value="White">Yellow</option>
+      </select>
+
+      <!-- Sort -->
+      <label class="fw-bold">Sort</label>
+      <select name="sort" class="form-select mb-3">
+        <option value="">Default</option>
+        <option value="low">Low → High</option>
+        <option value="high">High → Low</option>
+      </select>
+
+      <button class="btn btn-dark w-100 fw-bold">
+        Apply Filters ✅
+      </button>
+
+    </form>
+  </div>
+
+  <!-- ✅ Products -->
+  <div class="product-grid">
+
+    {% for product in products %}
+    <div class="product-card">
+
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+      <div class="product-info">
+        <h5 class="fw-bold">{{ product.name }}</h5>
+        <p class="text-danger fw-bold">₹{{ product.price }}</p>
+
+        <a href="{% url 'product_detail' product.id %}" class="view-btn">
+          View Details →
+        </a>
+      </div>
+
+    </div>
+    {% empty %}
+      <h3 class="text-danger">No products found 😢</h3>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% endblock %}

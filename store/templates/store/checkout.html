@@ -1,0 +1,134 @@
+{% extends "store/base.html" %}
+{% block content %}
+
+<style>
+  .checkout-box {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 25px;
+    background: white;
+    box-shadow: 0px 15px 50px rgba(0,0,0,0.2);
+  }
+
+  .payment-box {
+    background: #fff4f4;
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 30px;
+  }
+
+  .pay-option {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .pay-option input {
+    display: none;
+  }
+
+  .pay-option label {
+    flex: 1;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid lightgray;
+    cursor: pointer;
+    font-weight: 700;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  /* Highlight selected payment */
+  .pay-option input:checked + label {
+    background: crimson;
+    color: white;
+    border-color: crimson;
+    transform: scale(1.05);
+  }
+
+  .place-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 18px;
+    font-size: 20px;
+    font-weight: 800;
+    border-radius: 40px;
+    border: none;
+    background: crimson;
+    color: white;
+    transition: 0.3s;
+  }
+
+  .place-btn:hover {
+    background: black;
+    transform: scale(1.02);
+  }
+</style>
+
+
+<div class="checkout-box">
+
+  <h1 class="fw-bold text-center mb-4">
+    💳 Checkout
+  </h1>
+
+  <!-- ORDER SUMMARY -->
+  <div class="card p-4 rounded-4 shadow-sm">
+
+    <h3 class="fw-bold mb-3">🛒 Your Order</h3>
+
+    {% for item in cart_items %}
+      <div class="d-flex justify-content-between">
+        <div>
+          <h5>{{ item.product.name }}</h5>
+          <p class="text-muted">Quantity: {{ item.quantity }}</p>
+        </div>
+        <h5 class="text-danger">₹{{ item.product.price }}</h5>
+      </div>
+      <hr>
+    {% endfor %}
+
+    <h3 class="fw-bold text-end">
+      Total: ₹{{ total }}
+    </h3>
+
+  </div>
+
+
+  <!-- PAYMENT FORM -->
+<form method="POST">
+  {% csrf_token %}
+
+  <h3>Choose Payment Method</h3>
+
+  <label>
+    <input type="radio" name="payment" value="Card" required>
+    Card 💳
+  </label><br>
+
+  <label>
+    <input type="radio" name="payment" value="UPI">
+    UPI 📱
+  </label><br>
+
+  <label>
+    <input type="radio" name="payment" value="Cash">
+    Cash 💵
+  </label><br><br>
+
+  <button type="submit" class="btn btn-danger">
+    Place Order 🚀
+  </button>
+</form>
+
+
+  <br>
+
+  <a href="/cart/" class="fw-bold text-dark">
+    ← Back to Cart
+  </a>
+
+</div>
+
+{% endblock %}

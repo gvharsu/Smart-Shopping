@@ -1,0 +1,153 @@
+{% extends "store/base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: #f8f9fa;
+    }
+
+    .detail-container {
+        max-width: 1100px;
+        margin: 60px auto;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0px 12px 40px rgba(0,0,0,0.15);
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .product-image {
+        background: #fff;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .product-image img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: cover;
+        border-radius: 18px;
+        transition: 0.4s ease;
+    }
+
+    .product-image img:hover {
+        transform: scale(1.05);
+    }
+
+    .product-info {
+        padding: 50px;
+    }
+
+    .product-name {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 15px;
+        color: #111;
+    }
+
+    .product-price {
+        font-size: 28px;
+        font-weight: bold;
+        color: crimson;
+        margin-bottom: 20px;
+    }
+
+    .product-desc {
+        font-size: 16px;
+        color: gray;
+        line-height: 1.6;
+        margin-bottom: 35px;
+    }
+
+    .cart-btn {
+        display: inline-block;
+        padding: 14px 40px;
+        border-radius: 35px;
+        font-size: 18px;
+        font-weight: 700;
+        background: black;
+        color: white;
+        border: none;
+        transition: 0.3s ease;
+        cursor: pointer;
+        width: 100%;
+        text-align: center;
+    }
+
+    .cart-btn:hover {
+        background: crimson;
+        transform: scale(1.03);
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        color: black;
+        transition: 0.3s;
+    }
+
+    .back-link:hover {
+        color: crimson;
+    }
+
+    @media (max-width: 768px) {
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+    }
+</style>
+
+<div class="detail-container">
+
+    <div class="detail-grid">
+
+        <!-- LEFT IMAGE -->
+        <div class="product-image">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        </div>
+
+        <!-- RIGHT INFO -->
+        <div class="product-info">
+
+            <h1 class="product-name">
+                {{ product.name }}
+            </h1>
+
+            <div class="product-price">
+                ₹{{ product.price }}
+            </div>
+
+            <p class="product-desc">
+                {{ product.description }}
+            </p>
+
+            <!-- Add to Cart Button -->
+            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="cart-btn">
+                    🛒 Add to Cart
+                </button>
+            </form>
+
+            <!-- Back -->
+            <a href="{% url 'home' %}" class="back-link">
+                ⬅ Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

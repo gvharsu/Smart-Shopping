@@ -1,0 +1,82 @@
+{% extends "store/base.html" %}
+{% block content %}
+
+<div class="container text-center mt-5">
+
+  <!-- Hero Section -->
+  <div class="p-5 rounded-4 shadow-lg"
+       style="background: white;">
+
+    <h1 class="fw-bold display-4">
+      Welcome to <span style="color:#ff4d4d;">Smart Shopping</span> ✨
+    </h1>
+
+    <p class="lead text-muted mt-3">
+      Choose your category and explore the best fashion picks for you 💎
+    </p>
+
+    <!-- Category Cards -->
+    <div class="row justify-content-center mt-5 g-4">
+
+      <!-- Men -->
+      <div class="col-md-3">
+        <a href="{% url 'main_category' 'Men' %}"
+           class="text-decoration-none">
+          <div class="card category-card shadow-lg border-0 rounded-4 p-4">
+            <h2>👔</h2>
+            <h4 class="fw-bold mt-2">Men</h4>
+            <p class="text-muted small">Tshirts • Shirts • Pants</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Women -->
+      <div class="col-md-3">
+        <a href="{% url 'main_category' 'Women' %}"
+           class="text-decoration-none">
+          <div class="card category-card shadow-lg border-0 rounded-4 p-4">
+            <h2>👗</h2>
+            <h4 class="fw-bold mt-2">Women</h4>
+            <p class="text-muted small">Sarees • Tops • Chudithar</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Kids -->
+      <div class="col-md-3">
+        <a href="{% url 'main_category' 'Kids' %}"
+           class="text-decoration-none">
+          <div class="card category-card shadow-lg border-0 rounded-4 p-4">
+            <h2>🧸</h2>
+            <h4 class="fw-bold mt-2">Kids</h4>
+            <p class="text-muted small">Boy • Girl • Accessories</p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Hover Animation -->
+<style>
+  .category-card {
+    transition: 0.3s ease;
+    cursor: pointer;
+    background: #fff;
+  }
+
+  .category-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: linear-gradient(to right, #ff4d4d, #ffcc00);
+    color: white;
+  }
+
+  .category-card:hover p {
+    color: white !important;
+  }
+</style>
+
+{% endblock %}
